@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-synch": {
+      "command": "node",
+      "args": ["c:/Users/mnehm/Desktop/Agent Synch/mcp-server/dist/index.js"],
+      "env": {}
+    }
+  }
+}
