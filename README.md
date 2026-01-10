@@ -1,5 +1,9 @@
 # mnehmos.synch.mcp
 
+[![npm version](https://img.shields.io/npm/v/mnehmos-synch-mcp.svg)](https://www.npmjs.com/package/mnehmos-synch-mcp)
+[![CI](https://github.com/Mnehmos/mnehmos.synch.mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Mnehmos/mnehmos.synch.mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 **Global Memory Bank for AI Agents**
 
 An MCP server that provides persistent context synchronization for AI agents across sessions and projects.
@@ -16,6 +20,16 @@ An MCP server that provides persistent context synchronization for AI agents acr
 
 ## Installation
 
+**Prerequisites:** Node.js 18.0.0 or higher
+
+### From NPM (Recommended)
+
+```bash
+npm install -g mnehmos-synch-mcp
+```
+
+### From Source
+
 ```bash
 git clone https://github.com/Mnehmos/mnehmos.synch.mcp.git
 cd mnehmos.synch.mcp
@@ -25,7 +39,7 @@ npm run build
 
 ## Configuration
 
-Add to your MCP client config:
+Add to your MCP client config (Claude Desktop, Cline, etc.):
 
 ```json
 {
@@ -52,25 +66,59 @@ Or if installed globally:
 
 ## Tools
 
+### Context Management
+
 | Tool | Description |
 |------|-------------|
 | `get_active_context` | Get current summary/focus for a project |
 | `set_active_context` | Update active context state |
+| `list_projects` | List all projects in memory bank |
+
+### Filing Cabinet
+
+| Tool | Description |
+|------|-------------|
 | `file_to_cabinet` | Index a file with summary and metadata |
 | `get_from_cabinet` | Retrieve indexed file info |
 | `search_memory` | Search across all indexed content |
-| `list_projects` | List all projects in memory bank |
+
+### Spatial Map
+
+| Tool | Description |
+|------|-------------|
 | `get_spatial_map` | Get folder structure as "rooms" |
 | `add_room` | Add folder to spatial map |
 | `link_rooms` | Connect two folders |
+
+### Bug Tracking
+
+| Tool | Description |
+|------|-------------|
 | `log_bug` | Log a bug for later fixing |
 | `get_bugs` | Get bugs by project/status |
 | `resolve_bug` | Mark bug as resolved |
+
+### Concurrent Access
+
+| Tool | Description |
+|------|-------------|
 | `acquire_lock` | Lock a resource for exclusive access |
 | `release_lock` | Release a held lock |
 | `get_lock_status` | Check lock state |
+
+### Agent Coordination
+
+| Tool | Description |
+|------|-------------|
 | `emit_context_event` | Emit handoff/checkpoint/error events |
 | `get_context_events` | Get recent context events |
+
+### Server Configuration
+
+| Tool | Description |
+|------|-------------|
+| `configure_server` | First-run setup for server location |
+| `get_server_info` | Get server configuration |
 
 ## Usage
 
@@ -107,9 +155,33 @@ await client.callTool("emit_context_event", {
 
 ## Data Storage
 
-Data is stored in SQLite at:
-- **Windows:** `%APPDATA%\mnehmos-synch\`
-- **macOS/Linux:** `~/.config/mnehmos-synch/`
+Data is stored locally in SQLite with Markdown file fallbacks:
+
+| Platform | Location |
+|----------|----------|
+| **Windows** | `%USERPROFILE%\.agent-synch\` |
+| **macOS/Linux** | `~/.agent-synch/` |
+
+Storage includes:
+- `agent_synch.db` - SQLite database
+- `projects/{id}/` - Per-project markdown files
+- `.locks/` - Lock files for crash recovery
+
+## Development
+
+```bash
+# Install dependencies
+npm install
+
+# Development mode with watch
+npm run dev
+
+# Run tests
+npm test
+
+# Build for production
+npm run build
+```
 
 ## License
 
@@ -117,4 +189,10 @@ MIT
 
 ## Author
 
-Mnehmos
+[Mnehmos](https://github.com/Mnehmos)
+
+## Links
+
+- [NPM Package](https://www.npmjs.com/package/mnehmos-synch-mcp)
+- [GitHub Repository](https://github.com/Mnehmos/mnehmos.synch.mcp)
+- [Changelog](https://github.com/Mnehmos/mnehmos.synch.mcp/blob/master/CHANGELOG.md)
