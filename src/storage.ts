@@ -7,6 +7,7 @@ import * as fs from 'fs/promises';
 import * as fsSync from 'fs';
 import * as path from 'path';
 import Database from 'better-sqlite3';
+import { sanitizeId, generateId } from './utils.js';
 
 // Types
 export interface ActiveContext {
@@ -194,12 +195,7 @@ export class AgentSynchStorage {
     if (projectId === 'global') {
       return path.join(this.baseDir, 'global');
     }
-    return path.join(this.baseDir, 'projects', this.sanitizeId(projectId));
-  }
-
-  private sanitizeId(id: string): string {
-    // Simple hash-like sanitization for folder names
-    return id.replace(/[^a-zA-Z0-9-_]/g, '_');
+    return path.join(this.baseDir, 'projects', sanitizeId(projectId));
   }
 
   private async ensureProjectDir(projectId: string): Promise<void> {
@@ -462,7 +458,7 @@ ${context.summary}
   // --- Bug Logging (SQLite) ---
 
   async logBug(entry: Omit<BugEntry, 'id' | 'createdAt' | 'status'>): Promise<string> {
-    const id = `bug_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+    const id = generateId('bug');
     const now = new Date().toISOString();
 
     this.db.prepare(`
@@ -541,7 +537,7 @@ ${context.summary}
   // --- Event-Based Context Caching (SQLite) ---
 
   async emitContextEvent(event: Omit<ContextEvent, 'id' | 'timestamp'>): Promise<ContextEvent> {
-    const id = `evt_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+    const id = generateId('evt');
     const fullEvent: ContextEvent = {
       ...event,
       id,

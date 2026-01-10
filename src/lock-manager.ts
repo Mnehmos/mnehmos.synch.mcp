@@ -5,6 +5,7 @@
 
 import * as fs from 'fs/promises';
 import * as path from 'path';
+import { sanitizeId } from './utils.js';
 
 export interface LockInfo {
   resourceId: string;
@@ -173,11 +174,12 @@ export class LockManager {
 
   /**
    * Get current lock status for a resource.
+   * Automatically releases expired locks.
    */
-  getLockStatus(resourceId: string): LockInfo | null {
+  async getLockStatus(resourceId: string): Promise<LockInfo | null> {
     const lock = this.locks.get(resourceId);
     if (lock && new Date(lock.expiresAt) < new Date()) {
-      this.releaseLock(resourceId, lock.agentId);
+      await this.releaseLock(resourceId, lock.agentId);
       return null;
     }
     return lock || null;
@@ -202,8 +204,7 @@ export class LockManager {
   // --- Persistence ---
 
   private lockFilePath(resourceId: string): string {
-    const sanitized = resourceId.replace(/[^a-zA-Z0-9-_]/g, '_');
-    return path.join(this.lockDir, `${sanitized}.lock`);
+    return path.join(this.lockDir, `${sanitizeId(resourceId)}.lock`);
   }
 
   private async persistLock(lock: LockInfo): Promise<void> {

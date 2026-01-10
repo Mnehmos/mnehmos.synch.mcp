@@ -512,7 +512,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case 'get_lock_status': {
-        const lock = lockManager.getLockStatus(args.resource_id as string);
+        const lock = await lockManager.getLockStatus(args.resource_id as string);
         const queueLength = lockManager.getQueueLength(args.resource_id as string);
         if (!lock) {
           return {

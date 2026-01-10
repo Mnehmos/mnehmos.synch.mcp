@@ -30,9 +30,21 @@ Add to your MCP client config:
 ```json
 {
   "mcpServers": {
-    "mnehmos.synch.mcp": {
-      "command": "node",
-      "args": ["F:\\Github\\mnehmos.synch.mcp\\dist\\index.js"]
+    "mnehmos-synch-mcp": {
+      "command": "npx",
+      "args": ["mnehmos-synch-mcp"]
+    }
+  }
+}
+```
+
+Or if installed globally:
+
+```json
+{
+  "mcpServers": {
+    "mnehmos-synch-mcp": {
+      "command": "mnehmos-synch-mcp"
     }
   }
 }

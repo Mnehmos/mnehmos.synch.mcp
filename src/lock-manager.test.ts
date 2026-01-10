@@ -30,7 +30,7 @@ describe('LockManager', () => {
 
     it('should return lock status', async () => {
       await lockManager.acquireLock('file1', 'agent-a', 'write');
-      const status = lockManager.getLockStatus('file1');
+      const status = await lockManager.getLockStatus('file1');
       expect(status).not.toBeNull();
       expect(status?.agentId).toBe('agent-a');
     });
@@ -39,7 +39,7 @@ describe('LockManager', () => {
       await lockManager.acquireLock('file1', 'agent-a', 'write');
       const released = await lockManager.releaseLock('file1', 'agent-a');
       expect(released).toBe(true);
-      expect(lockManager.getLockStatus('file1')).toBeNull();
+      expect(await lockManager.getLockStatus('file1')).toBeNull();
     });
 
     it('should not release lock for wrong agent', async () => {
@@ -63,7 +63,7 @@ describe('LockManager', () => {
       // Agent B should now have the lock
       const agentBAcquired = await agentBPromise;
       expect(agentBAcquired).toBe(true);
-      expect(lockManager.getLockStatus('file1')?.agentId).toBe('agent-b');
+      expect((await lockManager.getLockStatus('file1'))?.agentId).toBe('agent-b');
     });
 
     it('should timeout queued request', async () => {
@@ -85,8 +85,8 @@ describe('LockManager', () => {
       // Re-acquire (extend) with 5000ms
       const extended = await lockManager.acquireLock('file1', 'agent-a', 'write', 5000);
       expect(extended).toBe(true);
-      
-      const extendedLock = lockManager.getLockStatus('file1');
+
+      const extendedLock = await lockManager.getLockStatus('file1');
       // The new expiry should be at least 4 seconds from now
       const minExpectedExpiry = Date.now() + 4000;
       expect(new Date(extendedLock!.expiresAt).getTime()).toBeGreaterThan(minExpectedExpiry);
@@ -98,8 +98,8 @@ describe('LockManager', () => {
       await lockManager.acquireLock('file1', 'agent-a', 'write');
       await lockManager.acquireLock('file2', 'agent-b', 'write');
 
-      expect(lockManager.getLockStatus('file1')?.agentId).toBe('agent-a');
-      expect(lockManager.getLockStatus('file2')?.agentId).toBe('agent-b');
+      expect((await lockManager.getLockStatus('file1'))?.agentId).toBe('agent-a');
+      expect((await lockManager.getLockStatus('file2'))?.agentId).toBe('agent-b');
     });
 
     it('should list all active locks', async () => {
