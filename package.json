@@ -1,25 +1,52 @@
 {
-  "name": "mnehmos.synch.mcp",
+  "name": "mnehmos-synch-mcp",
   "version": "1.0.0",
   "description": "MCP Server for Agent Synch - Global Memory Bank for AI Agents",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "type": "module",
+  "bin": {
+    "mnehmos-synch-mcp": "dist/index.js"
+  },
   "scripts": {
     "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('dist', {recursive:true,force:true})\"",
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "prepublishOnly": "npm run clean && npm run build && npm run test:run"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "keywords": [
     "mcp",
+    "model-context-protocol",
     "ai",
     "agent",
     "memory",
-    "context"
+    "context",
+    "synchronization",
+    "llm",
+    "anthropic",
+    "claude"
   ],
   "author": "Mnehmos",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mnehmos/mnehmos.synch.mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mnehmos/mnehmos.synch.mcp/issues"
+  },
+  "homepage": "https://github.com/Mnehmos/mnehmos.synch.mcp#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "better-sqlite3": "^12.5.0"
