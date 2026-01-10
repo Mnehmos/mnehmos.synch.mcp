@@ -9,6 +9,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
 
+    # Required for NPM Trusted Publishing (OIDC)
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +33,9 @@ jobs:
       - name: Run tests
         run: npm run test:run
 
+      # Uses OIDC trusted publishing with provenance
+      # Links package to this repo for supply chain security
       - name: Publish to NPM
-        run: npm publish --access public
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
